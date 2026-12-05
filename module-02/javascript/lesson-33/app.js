@@ -1,32 +1,239 @@
-const userOne = {
-    name: "Ahmed",
-    email: "ahmed@gmail.com",
+// function CreateUser(name, email) {
+//     this.name = name;
+//     this.email = email;
+// }
+
+// CreateUser.prototype.login = function () {
+//     console.log("Log in!");
+// };
+
+// CreateUser.prototype.logout = function () {
+//     console.log("logout in!");
+// };
+
+// const userOne = new CreateUser("Ahmed", "Ahmed@gmail.com");
+// const userTwo = new CreateUser("Ali", "Ali@gmail.com");
+
+// console.log(userOne);
+// console.log(userTwo);
+
+// --------------------------------------------
+// function CreateUser2(name, email) {
+//   this.name = name;
+//   this.email = email;
+// }
+
+// // empty obj
+// // this -> empty obj
+// // return -> this
+// const user = new CreateUser2("Ali", "Ali@gmail.com");
+// console.log(user)
+
+// --------------------------------------------------
+// function user(name, email) {
+//   return { name, email };
+// }
+
+// if (user.prototype) {
+//     console.log("Yes");
+// } else {
+//     console.log("NO")
+// }
+
+// console.log(user.prototype);
+
+// user.prototype.abc = "test";
+
+// console.log(user.prototype);
+// console.log(user("Ahmed", "ahmed@gmail.com"))
+
+const userMethods = {
+    register: function () {
+        console.log("Register!");
+    },
     login: function () {
-        console.log("Login!");
+        console.log("Log in!");
     },
     logout: function () {
-        console.log("Logout!");
+        console.log("Log out!");
     },
 };
 
-
 function createUser(name, email) {
-    let user = {}
+    const user = Object.create(userMethods)
     user.name = name;
     user.email = email;
-    user.login = function () {
-        console.log("Login!");
-    };
-    user.logout = function () {
-        console.log("Logout!");
-    };
 
-    return user
+    return user;
 }
 
-const userOne_ = createUser('Zubair', 'zubair@gmail.com');
+const userOne = createUser("Ahmed", "Ahmed@gmail.com");
+const userTwo = createUser("Ali", "Ali@gmail.com");
 
-console.log(userOne_)
+console.log(userOne);
+console.log(userTwo);
+
+
+// ---------------------------------------------------------
+// const obj1 = {
+//     key1: "Value 1",
+//     key2: "Value 2",
+//     nestedKey: {
+//         key4: 'Value 4'
+//     }
+// };
+
+// console.log(obj1.key4?.key5)
+
+// const obj2 = Object.create(obj1)
+// obj2.key3 = 'Value 3'
+
+// console.log(obj2)
+// console.log(obj2.key3)
+// console.log(obj2.key1)
+
+
+
+// console.log(obj1.key1)
+// console.log(obj2.key3)
+// console.log(obj2.key1)
+
+// const obj2 = Object.create(obj1)
+// obj2.key3 = "value3"
+
+// console.log(obj1)
+// console.log(obj2)
+// // const obj2 = {
+// //   key3: "Value 3",
+// // };
+
+// console.log(obj1.key1);
+// console.log(obj2.key1);
+
+
+// const userMethods = {
+//     register: function () {
+//         console.log("Register!");
+//     },
+//     login: function () {
+//         console.log("Login!");
+//     },
+//     logout: function () {
+//         console.log("Logout!");
+//     },
+// }
+
+// -----------------------------------------------------------------
+
+// function createUser(name, email) {
+//     const user = {
+//         name: name,
+//         email: email,
+//         login: userMethods.login,
+//         logout: userMethods.logout
+//     };
+
+//     return user;
+// }
+
+// const userOne = createUser("Ahmed", "Ahmed@gmail.com");
+// const userTwo = createUser("Ali", "Ali@gmail.com");
+
+// console.log(userOne);
+// console.log(userTwo);
+
+
+// function createUser(name, email) {
+//     const user = {
+//         name: name,
+//         email: email,
+//         login: function () {
+//             console.log("Login!");
+//         },
+//         logout: function () {
+//             console.log("Logout!");
+//         },
+//     };
+
+//     return user;
+// }
+
+// const userOne = createUser("Ahmed", "Ahmed@gmail.com");
+// const userTwo = createUser("Ali", "Ali@gmail.com");
+
+// console.log(userOne);
+// console.log(userTwo);
+
+
+// const userOne = {
+//     name: 'Ali',
+//     email: 'Ali@gmail.com',
+//     class: {
+//         marks: 80,
+//         courses: {
+//             'AI': true,
+//             'WEB': true
+//         },
+//         checkCurrentCourse: function () {
+//             console.log(this)
+//         }
+//     },
+//     login: function () {
+//         console.log(this)
+//         console.log(`${this.name} Login!`);
+//     },
+//     logout: function () {
+//         console.log("Logout!");
+//     },
+// };
+
+// userOne.class.checkCurrentCourse()
+
+// const userTwo = {
+//     name: 'Ahmed',
+//     email: 'Ahmed@gmail.com',
+//     login: function () {
+//         console.log(this)
+//         console.log(`${this.name} Login!`);
+//     },
+//     logout: function () {
+//         console.log("Logout!");
+//     },
+// };
+
+// userOne.login()
+
+
+
+// const userOne = {
+//     name: "Ahmed",
+//     email: "ahmed@gmail.com",
+//     login: function () {
+//         console.log("Login!");
+//     },
+//     logout: function () {
+//         console.log("Logout!");
+//     },
+// };
+
+
+// function createUser(name, email) {
+//     let user = {}
+//     user.name = name;
+//     user.email = email;
+//     user.login = function () {
+//         console.log("Login!");
+//     };
+//     user.logout = function () {
+//         console.log("Logout!");
+//     };
+
+//     return user
+// }
+
+// const userOne_ = createUser('Zubair', 'zubair@gmail.com');
+
+// console.log(userOne_)
 
 
 // const userOne = {
