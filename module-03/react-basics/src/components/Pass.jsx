@@ -1,8 +1,14 @@
-export default function Pass({ name = "Unkown", color = "green" }) {
+export default function Pass({ name = "Unkown", color = "green", marks }) {
+  if (marks !== 0 && !marks) {
+    return <h1>Marks are not uploaded yet!</h1>;
+  }
+
   return (
     <div>
       <h1 style={{ color: color }}> Pass</h1>
-      <p>Congrats! Mr. {name}</p>
+      <p>
+        Congrats! Mr. {name} your marks is {marks}
+      </p>
     </div>
   );
 }

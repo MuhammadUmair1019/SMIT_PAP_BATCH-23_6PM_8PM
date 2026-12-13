@@ -1,17 +1,111 @@
-import Pass from "./components/Pass";
-import Fail from "./components/Fail";
+import Result from "./components/Result";
+
+let students = [
+  {
+    name: "ALi",
+    marks: 40,
+    color: "brown",
+  },
+  {
+    name: "Ahmed",
+    marks: 60,
+    color: "blue",
+  },
+  {
+    name: "Zubair",
+    marks: 80,
+    color: "gold",
+  },
+];
 
 function App() {
-  let marks = 70;
-
-  if (marks > 50) {
-    return <Pass name="Ali" marks={marks} />;
-  } else {
-    return <Fail />;
-  }
+  return (
+    <>
+      {students.map((student, index) => (
+        <Result
+          key={index}
+          name={student.name}
+          color={student.color}
+          marks={student.marks}
+        />
+      ))}
+    </>
+  );
 }
 
+// import Pass from "./components/Pass";
+// import Fail from "./components/Fail";
+
+// function Result(props) {
+//   if (props.marks > 50) {
+//     return <Pass marks={props.marks} />;
+//   } else {
+//     return <Fail marks={props.marks} />;
+//   }
+// }
+
+// function App() {
+//   let marks = [40, 60, 80];
+
+//   let transformMarks = marks.map((m) => <Result marks={m} />);
+
+//   return <>{transformMarks}</>;
+// }
+
+// ----------------------------------------------------------
+// function App() {
+//   let marks = [40, 60, 80];
+//   // let names = ["Ali", "Zubair", "Ahmed"]
+
+//   let x = [<h1>Hello</h1>, <h1>World</h1>];
+
+//   return (
+//     <>
+//       {x}
+//       <Result marks={marks[0]} />
+//       <Result marks={marks[1]} />
+//       <Result marks={marks[2]} />
+//     </>
+//   );
+// }
+
 export default App;
+
+// import Pass from "./components/Pass";
+// import Fail from "./components/Fail";
+
+// function App() {
+//   let marks = [40, 60, 80];
+//   // let names = ["Ali", "Zubair", "Ahmed"]
+
+//   console.log(marks.length);
+//   for (let i = 0; i < marks.length; i++) {
+//     console.log(marks[i]);
+//     if (marks[i] > 50) {
+//       return <Pass color="gray" marks={marks[i]} />;
+//     } else {
+//       return <Fail marks={marks[i]} />;
+//     }
+//   }
+// }
+
+// export default App;
+
+// ----------------------------------------------------
+// import Pass from "./components/Pass";
+// import Fail from "./components/Fail";
+
+// function App() {
+//   let marks = 0;
+
+//   if (marks > 50) {
+//     return <Pass name="Ali" color="gray" marks={marks} />;
+//   } else {
+//     return <Fail name="Ali" marks={marks} />;
+//   }
+// }
+
+// export default App;
 
 // --------------------------------------------------------------
 // import React from "react";
