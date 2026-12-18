@@ -1,212 +1,137 @@
-import Result from "./components/Result";
+import ProductInfo from "./components/ProductInfo";
 
-let students = [
+let products = [
   {
-    name: "ALi",
-    marks: 40,
-    color: "brown",
+    id: 101,
+    name: "Mobile",
+    price: 5000,
+    stock: true,
   },
   {
-    name: "Ahmed",
-    marks: 60,
-    color: "blue",
+    id: 102,
+    name: "Laptop",
+    price: 50000,
+    stock: true,
   },
   {
-    name: "Zubair",
-    marks: 80,
-    color: "gold",
+    id: 103,
+    name: "PS5",
+    price: 7000,
+    stock: false,
+  },
+  {
+    id: 104,
+    name: "GTA 6",
+    price: 30000,
+    stock: false,
+  },
+  {
+    id: 105,
+    name: "Apple Iphone",
+    price: 60000,
+    stock: true,
   },
 ];
 
+// 1) Show all products by sorting on price (low high)
+// 2) Show only those products whose price is greater than 45000, sorted by price (high to low)
+// 3) Show all products after increasing their price by 10%.
+// 4) Show all products whose name starts with ‘a’ or ‘A’
+// 5) Show top 3 most expensive products
+// 6) Show all products with price labeled as (Below average or Above average)
+
 function App() {
   return (
-    <>
-      {students.map((student, index) => (
-        <Result
-          key={index}
-          name={student.name}
-          color={student.color}
-          marks={student.marks}
+    <div>
+      {products.map((product) => (
+        <ProductInfo
+          key={product.id}
+          product={{ ...product, price: product.price * 1.1 }}
         />
       ))}
-    </>
+    </div>
   );
 }
 
-// import Pass from "./components/Pass";
-// import Fail from "./components/Fail";
-
-// function Result(props) {
-//   if (props.marks > 50) {
-//     return <Pass marks={props.marks} />;
-//   } else {
-//     return <Fail marks={props.marks} />;
-//   }
-// }
-
-// function App() {
-//   let marks = [40, 60, 80];
-
-//   let transformMarks = marks.map((m) => <Result marks={m} />);
-
-//   return <>{transformMarks}</>;
-// }
-
-// ----------------------------------------------------------
-// function App() {
-//   let marks = [40, 60, 80];
-//   // let names = ["Ali", "Zubair", "Ahmed"]
-
-//   let x = [<h1>Hello</h1>, <h1>World</h1>];
-
-//   return (
-//     <>
-//       {x}
-//       <Result marks={marks[0]} />
-//       <Result marks={marks[1]} />
-//       <Result marks={marks[2]} />
-//     </>
-//   );
-// }
-
 export default App;
 
-// import Pass from "./components/Pass";
-// import Fail from "./components/Fail";
-
+// ------------------------------------------------------------
 // function App() {
-//   let marks = [40, 60, 80];
-//   // let names = ["Ali", "Zubair", "Ahmed"]
-
-//   console.log(marks.length);
-//   for (let i = 0; i < marks.length; i++) {
-//     console.log(marks[i]);
-//     if (marks[i] > 50) {
-//       return <Pass color="gray" marks={marks[i]} />;
-//     } else {
-//       return <Fail marks={marks[i]} />;
+//   let copyArr = products.map((product) => {
+//     if (product.stock) {
+//       return (
+//         <div>
+//           <h3>Name: {product.name}</h3>
+//           <h3>Price: {product.price}</h3>
+//           <h3>Stock: {product.stock ? "Available" : "Out of stock"}</h3>
+//           <hr />
+//         </div>
+//       );
 //     }
-//   }
-// }
+//   });
 
-// export default App;
-
-// ----------------------------------------------------
-// import Pass from "./components/Pass";
-// import Fail from "./components/Fail";
-
-// function App() {
-//   let marks = 0;
-
-//   if (marks > 50) {
-//     return <Pass name="Ali" color="gray" marks={marks} />;
-//   } else {
-//     return <Fail name="Ali" marks={marks} />;
-//   }
-// }
-
-// export default App;
-
-// --------------------------------------------------------------
-// import React from "react";
-
-// function App() {
-//   let marks = 70;
-
-//   if (marks > 50) {
-//     return (
-//       <>
-//         <h1 style={{ color: "green" }}> Pass</h1>
-//         <p>Congrats! Muhammad Ali</p>
-//       </>
-//     );
-//   } else {
-//     return (
-//       <React.Fragment>
-//         <h1 style={{ color: "red" }}>Fail </h1>
-//         <p>Better luck next time :)</p>
-//       </React.Fragment>
-//     );
-//   }
-// }
-
-// export default App;
-
-// function App() {
-//   let marks = 40;
-
-//   if (marks > 50) {
-//     return <h1 style={{ color: "green" }}> Pass</h1>;
-//   } else {
-//     return <h1 style={{ color: "red" }}>Fail </h1>;
-//   }
-// }
-
-// export default App;
-
-// import sum, { mul, sub } from "./utils/calc";
-
-// function App() {
-//   let x = 10;
-//   console.log(x);
-
+//   console.log(copyArr);
 //   return (
 //     <div>
-//       <h1>Hello, React</h1>
-//       <h3>x = {x + 10}</h3>
-//       <h3>sum = {sum(2, 10)}</h3>
-//       <h3>mul = {mul(2, 10)}</h3>
-//       <h3>sub = {sub(20, 10)}</h3>
+//       {products.map((product) => {
+//         if (product.stock) {
+//           return (
+//             <div>
+//               <h3>Name: {product.name}</h3>
+//               <h3>Price: {product.price}</h3>
+//               <h3>Stock: {product.stock ? "Available" : "Out of stock"}</h3>
+//               <hr />
+//             </div>
+//           );
+//         }
+//       })}
 //     </div>
 //   );
 // }
 
 // export default App;
 
-// -----------------------------------------------------------
-// import sum from "./utils/calc";
-// import { mul, sub } from "./utils/calc";
+// ------------------------------------------------------------
+// let products = [
+//   {
+//     id: 101,
+//     name: "Mobile",
+//     price: 5000,
+//     stock: true,
+//   },
+//   {
+//     id: 102,
+//     name: "Laptop",
+//     price: 10000,
+//     stock: true,
+//   },
+//   {
+//     id: 103,
+//     name: "PS5",
+//     price: 7000,
+//     stock: false,
+//   },
+//   {
+//     id: 103,
+//     name: "PS5",
+//     price: 7000,
+//     stock: false,
+//   },
+// ];
 
 // function App() {
-//   let x = 10;
-//   console.log(x);
-
 //   return (
 //     <div>
-//       <h1>Hello, React</h1>
-//       <h3>x = {x + 10}</h3>
-//       <h3>sum = {sum(2, 10)}</h3>
-//       <h3>mul = {mul(2, 10)}</h3>
-//       <h3>sub = {sub(20, 10)}</h3>
-//     </div>
-//   );
-// }
-
-// export default App;
-
-// ---------------------------------------------------------------
-// function sum(a, b) {
-//   return a + b;
-// }
-
-// function mul(a, b) {
-//   return a * b;
-// }
-
-// function sub(a, b) {
-//   return a - b;
-// }
-
-// function App() {
-//   let x = 10;
-//   console.log(x);
-
-//   return (
-//     <div>
-//       <h1>Hello, React</h1>
-//       <h3>x = {x + 10}</h3>
-//       <h3>sum = {sum(2, 10)}</h3>
-//       <h3>sum = {sum(2, 11) > 12 ? 15 : 20}</h3>
+//       {products
+//         .filter((p) => p.stock)
+//         .map((product) => (
+//           <div>
+//             <h3>Name: {product.name}</h3>
+//             <h3>Price: {product.price}</h3>
+//             <h3>Stock: {product.stock ? "Available" : "Out of stock"}</h3>
+//             <hr />
+//           </div>
+//         ))}
 //     </div>
 //   );
 // }
@@ -214,36 +139,140 @@ export default App;
 // export default App;
 
 // function App() {
-//   let x = 10;
-//   console.log(x);
-
-//   return <div>
-//     <h1>Hello, React</h1>
-//     <h3>Welcome to Batch-23</h3>
-//   </div>
+//   return (
+//     <div>
+//       {products.map((product) => (
+//         <div>
+//           <h3>Name: {product.name}</h3>
+//           <h3>Price: {product.price}</h3>
+//           <h3>Stock: {product.stock ? "Available" : "Out of stock"}</h3>
+//           <hr />
+//         </div>
+//       ))}
+//     </div>
+//   );
 // }
 
 // export default App;
 
-// import React from "react";
-
-// function sum(a, b) {
-//   return a + b;
+// function App() {
+//   return (
+//     <div>
+//       {products.map((product) => (
+//         <div>
+//           <h3>Name: {product.name}</h3>
+//           <h3>Price: {product.price}</h3>
+//           <h3>Stock: {product.stock ? "Available" : "Out of stock"}</h3>
+//           <hr />
+//         </div>
+//       ))}
+//     </div>
+//   );
 // }
+
+// export default App;
+
+// let products = [
+//   {
+//     id: 101,
+//     name: "Mobile",
+//     price: 5000,
+//     stock: true,
+//   },
+//   {
+//     id: 102,
+//     name: "Laptop",
+//     price: 10000,
+//     stock: true,
+//   },
+//   {
+//     id: 103,
+//     name: "PS5",
+//     price: 7000,
+//     stock: false,
+//   },
+//   {
+//     id: 103,
+//     name: "PS5",
+//     price: 7000,
+//     stock: false,
+//   },
+// ];
 
 // function App() {
-//   // return <h1>Hello, React</h1>;
-
-//   return React.createElement("h1", null, "Hello, React");
+//   return (
+//     <div>
+//       {products.map((product) => {
+//         return (
+//           <div>
+//             <h3>Name: {product.name}</h3>
+//             <h3>Price: {product.price}</h3>
+//             <h3>Stock: {product.stock ? "Available" : "Out of stock"}</h3>
+//             <hr />
+//           </div>
+//         );
+//       })}
+//     </div>
+//   );
 // }
 
-// console.log(sum(2, 2));
+// export default App;
 
-// {
-//   /* <img /> */
+// --------------------------------------------------------
+// function App() {
+//   let stocks = [true, false, true];
+
+//   return (
+//     <ul>
+//       {stocks.map((stock, index) => (
+//         <li key={index}>{stock ? "Available" : "Out of Stock"}</li>
+//       ))}
+//     </ul>
+//   );
 // }
-// {
-//   /* <App /> */
+
+// export default App;
+
+// function App() {
+//   let prices = [900, 1500, 2500];
+
+//   return (
+//     <ul>
+//       {prices.map((name, index) => (
+//         <li key={index}>{name}</li>
+//       ))}
+//     </ul>
+//   );
+// }
+
+// export default App;
+
+// function App() {
+//   let names = ["Ahmed", "Ali", "Zubair"];
+
+//   return (
+//     <ul>
+//       {names.map((name, index) => (
+//         <li key={index}>{name}</li>
+//       ))}
+//     </ul>
+//   );
+// }
+
+// export default App;
+
+// function App() {
+//   let names = ["Ahmed", "Ali", "Zubair"];
+
+//   let renderNames = [];
+
+//   for (let i = 0; i < names.length; i++) {
+//     console.log(i);
+//     renderNames[i] = <li key={i}>{names[i]}</li>;
+//     // renderNames.push(<h1>{}</h1>)
+//   }
+
+//   return <ul>{renderNames}</ul>;
 // }
 
 // export default App;
